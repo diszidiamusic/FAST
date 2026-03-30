@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-brand-primary: #FF3B30; /* Red for action/energy */
+  --color-brand-dark: #0A0A0A;
+  --color-brand-surface: #141414;
+  --color-brand-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-brand-dark text-white font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+.glass {
+  @apply bg-brand-surface/80 backdrop-blur-md border border-brand-border;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60;
+}
+
+.btn-primary {
+  @apply px-6 py-3 bg-brand-primary text-white font-semibold rounded-none transition-all hover:scale-105 active:scale-95;
+}
+
+.btn-outline {
+  @apply px-6 py-3 border border-white/20 text-white font-semibold rounded-none transition-all hover:bg-white hover:text-black;
+}
